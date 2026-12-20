@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="300" viewBox="0 0 846 300" role="img" aria-label="Jay Nagda (@jaynagda06) — Transit &amp; Boarding Pass GitHub Profile">
+  <title>Jay Nagda (@jaynagda06) — Transit &amp; Boarding Pass GitHub Profile</title>
+  <defs>
+    <clipPath id="clip-tb-dark">
+      <path d="M 9 1 H 597 A 11 11 0 0 0 619 1 H 837 A 8 8 0 0 1 845 9 V 291 A 8 8 0 0 1 837 299 H 619 A 11 11 0 0 0 597 299 H 9 A 8 8 0 0 1 1 291 V 9 A 8 8 0 0 1 9 1 Z"/>
+    </clipPath>
+    <pattern id="dots-tb-dark" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.7" fill="#242830" fill-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <style>
+    @keyframes led_tb-dark { 0%, 100% { opacity: 1; } 50% { opacity: 0.22; } }
+    .led-tb-dark { animation: led_tb-dark 1.8s ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) { .led-tb-dark { animation: none !important; } }
+  </style>
+
+  <!-- Clipped Ticket Stock Interior -->
+  <g clip-path="url(#clip-tb-dark)">
+    <rect x="0" y="0" width="608" height="300" fill="#111317"/>
+    <rect x="0" y="44" width="608" height="256" fill="url(#dots-tb-dark)"/>
+    <rect x="608" y="0" width="238" height="300" fill="#14171D"/>
+
+    <!-- Top Boarding Pass Header Band -->
+    <rect x="0" y="0" width="608" height="44" fill="#0D0F13"/>
+    <rect x="608" y="0" width="238" height="44" fill="#0D0F13"/>
+    <rect x="1" y="1" width="607" height="4" fill="#F59E0B"/><rect x="608" y="1" width="237" height="4" fill="#60A5FA"/>
+    <line x1="1" y1="44.5" x2="845" y2="44.5" stroke="#363B46" stroke-width="1.2"/>
+
+    <!-- Left Airline / Rail Emblem & Masthead -->
+    <g transform="translate(22, 14)" fill="#F59E0B" aria-hidden="true">
+      <polygon points="0,8 14,2 10,8 14,14"/>
+      <rect x="16" y="6.5" width="7" height="3" rx="1"/>
+    </g>
+    <text x="52" y="27" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="11" font-weight="800" letter-spacing="1.1" fill="#F59E0B">GITSKINS EXPRESS · BOARDING PASS</text>
+    <text x="586" y="27" text-anchor="end" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" font-weight="700" letter-spacing="0.8" fill="#F4F1EA">FLIGHT JN-07 · INTL</text>
+
+    <!-- Right Detachable Stub Header -->
+    <text x="626" y="27" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" font-weight="800" letter-spacing="1" fill="#60A5FA">PASSENGER STUB</text>
+    <text x="826" y="27" text-anchor="end" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" font-weight="800" fill="#60A5FA">07</text>
+
+    <!-- Main Left Route Header: DEV -> OSS -->
+    <text x="26" y="64" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="1" fill="#827F78">ORIGIN // LOCAL</text>
+    <text x="24" y="100" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5" fill="#F4F1EA">DEV</text>
+
+    <!-- Crisp Vector Flight Path & Airplane Icon -->
+    <circle cx="114" cy="86" r="3.5" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+    <line x1="121" y1="86" x2="152" y2="86" stroke="#262A33" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <path d="M 157 86 L 169 86 L 164 78 L 167 78 L 175 86 L 182 86 C 184 86 184 88 182 88 L 175 88 L 167 96 L 164 96 L 169 88 L 157 88 L 154 91 L 152 91 L 154 87 L 152 83 L 154 83 Z" fill="#F59E0B"/>
+    <line x1="188" y1="86" x2="219" y2="86" stroke="#262A33" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="226" cy="86" r="3.5" fill="#F59E0B"/>
+    <text x="170" y="106" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.2" font-weight="700" letter-spacing="0.8" fill="#827F78">NON-STOP · 2026</text>
+
+    <text x="242" y="64" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="1" fill="#827F78">DEST // OPEN SOURCE</text>
+    <text x="240" y="100" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="-0.5" fill="#F4F1EA">OSS</text>
+
+    <!-- Boarding LED Status Pill & Live Profile URL -->
+    <rect x="466" y="56" width="120" height="22" rx="11" fill="#102820" stroke="#34D399" stroke-width="1.1"/>
+    <circle class="led-tb-dark" cx="481" cy="67" r="3.5" fill="#34D399"/>
+    <text x="492" y="70.5" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" font-weight="800" letter-spacing="0.8" fill="#34D399">BOARDING</text>
+    <text x="586" y="99" text-anchor="end" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.8" font-weight="700" fill="#B9B5AC">github.com/jaynagda06</text>
+
+    <line x1="24" y1="116.5" x2="586" y2="116.5" stroke="#262A33" stroke-width="1"/>
+
+    <!-- Passenger Name & Bio -->
+    <text x="26" y="134" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="1" fill="#827F78">PASSENGER / GITHUB HANDLE</text>
+    <text x="586" y="134" text-anchor="end" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#827F78">PNR · JN-2025</text>
+    <text x="25" y="169" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="31" font-weight="800" letter-spacing="1.2" fill="#F4F1EA">JAYNAGDA06</text>
+    <rect x="478" y="148" width="108" height="20" rx="3" fill="#0D0F13" stroke="#262A33" stroke-width="1"/>
+    <text x="532" y="161.5" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.2" font-weight="700" fill="#B9B5AC">PY · HTML · JS</text>
+    <text x="26" y="193" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5" font-weight="600" fill="#B9B5AC">Nothing, Just Nothing · Python · Web · Offline AI</text>
+
+    <!-- 4 Boarding Stat Boxes -->
+    <rect x="24" y="210" width="133" height="72" rx="4" fill="#0D0F13" stroke="#262A33" stroke-width="1.1"/><rect x="25" y="211" width="131" height="3" rx="1" fill="#F59E0B"/><text x="34" y="228" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#827F78">GATE</text><text x="34" y="254" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="20" font-weight="800" fill="#F4F1EA">04</text><line x1="32" y1="246.5" x2="149" y2="246.5" stroke="#111317" stroke-opacity="0.55" stroke-width="0.9"/><text x="34" y="272" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="9.6" fill="#B9B5AC">Flagship Systems</text><rect x="167" y="210" width="133" height="72" rx="4" fill="#0D0F13" stroke="#262A33" stroke-width="1.1"/><rect x="168" y="211" width="131" height="3" rx="1" fill="#60A5FA"/><text x="177" y="228" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#827F78">SEAT</text><text x="177" y="254" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="20" font-weight="800" fill="#F4F1EA">07</text><line x1="175" y1="246.5" x2="292" y2="246.5" stroke="#111317" stroke-opacity="0.55" stroke-width="0.9"/><text x="177" y="272" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="9.6" fill="#B9B5AC">Public Repositories</text><rect x="310" y="210" width="133" height="72" rx="4" fill="#0D0F13" stroke="#262A33" stroke-width="1.1"/><rect x="311" y="211" width="131" height="3" rx="1" fill="#34D399"/><text x="320" y="228" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#827F78">CLASS</text><text x="320" y="254" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="20" font-weight="800" fill="#F4F1EA">OSS</text><line x1="318" y1="246.5" x2="435" y2="246.5" stroke="#111317" stroke-opacity="0.55" stroke-width="0.9"/><text x="320" y="272" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="9.6" fill="#B9B5AC">Python · Web · AI</text><rect x="453" y="210" width="133" height="72" rx="4" fill="#0D0F13" stroke="#262A33" stroke-width="1.1"/><rect x="454" y="211" width="131" height="3" rx="1" fill="#FB7185"/><text x="463" y="228" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="0.9" fill="#827F78">MILES</text><text x="463" y="254" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="20" font-weight="800" fill="#F4F1EA">01★</text><line x1="461" y1="246.5" x2="578" y2="246.5" stroke="#111317" stroke-opacity="0.55" stroke-width="0.9"/><text x="463" y="272" font-family="'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="9.6" fill="#B9B5AC">2 Followers · 0 Forks</text>
+
+    <!-- Right Detachable Tear-Off Stub Content (x=608..845) -->
+    <text x="726" y="63" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="1" fill="#827F78">PASSPORT ID · 24×24</text>
+
+    <!-- Framed Passport Pixel Portrait Box -->
+    <rect x="668" y="71" width="116" height="116" rx="4" fill="#181B21" stroke="#363B46" stroke-width="1.4"/>
+    <rect x="674" y="77" width="104" height="104" fill="#111317" stroke="#262A33" stroke-width="0.9"/>
+    <!-- Passport Photo Corner Mount Ticks -->
+    <path d="M 671 82 V 74 H 679" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+    <path d="M 773 74 H 781 V 82" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+    <path d="M 671 176 V 184 H 679" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+    <path d="M 773 184 H 781 V 176" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+    <g shape-rendering="crispEdges"><path fill="#00040D" d="M678 81h8v4h-8zM678 85h8v4h-8zM678 89h12v4h-12zM678 93h16v4h-16zM678 97h8v4h-8zM722 97h4v4h-4zM682 101h4v4h-4zM690 101h24v4h-24zM714 105h4v4h-4zM710 125h4v4h-4zM710 129h4v4h-4zM746 129h4v4h-4zM690 133h4v4h-4zM698 133h4v4h-4zM742 133h4v4h-4zM678 137h28v4h-28zM710 137h4v4h-4zM742 137h4v4h-4zM758 137h8v4h-8zM678 141h8v4h-8zM710 141h4v4h-4zM738 141h12v4h-12zM758 141h4v4h-4zM766 141h4v4h-4zM678 145h4v4h-4zM746 145h16v4h-16zM770 145h4v4h-4zM758 149h12v4h-12z"/><path fill="#01080F" d="M686 81h20v4h-20zM686 85h20v4h-20zM722 85h4v4h-4zM690 89h12v4h-12zM694 93h16v4h-16zM690 97h12v4h-12zM710 97h4v4h-4zM754 101h4v4h-4zM678 113h4v4h-4zM702 117h8v4h-8zM750 121h4v4h-4zM706 125h4v4h-4zM750 129h8v4h-8zM694 133h4v4h-4zM706 133h8v4h-8zM750 133h4v4h-4zM706 137h4v4h-4zM746 137h4v4h-4zM754 137h4v4h-4zM766 137h8v4h-8zM686 141h8v4h-8zM706 141h4v4h-4zM750 141h8v4h-8zM762 141h4v4h-4zM770 141h4v4h-4zM682 145h4v4h-4zM762 145h8v4h-8z"/><path fill="#020E15" d="M706 81h24v4h-24zM706 85h16v4h-16zM726 85h16v4h-16zM702 89h20v4h-20zM710 93h8v4h-8zM702 97h8v4h-8zM754 97h4v4h-4zM710 145h4v4h-4zM742 145h4v4h-4zM682 161h4v4h-4zM682 165h4v4h-4zM694 169h4v4h-4zM678 173h4v4h-4zM694 173h8v4h-8zM754 173h4v4h-4z"/><path fill="#0B1829" d="M730 81h20v4h-20zM742 85h8v4h-8zM750 89h4v4h-4zM754 93h4v4h-4zM758 97h8v4h-8zM758 101h16v4h-16zM766 105h8v4h-8zM706 145h4v4h-4zM690 149h4v4h-4zM682 153h4v4h-4zM690 153h4v4h-4zM722 153h8v4h-8zM682 157h4v4h-4zM690 157h4v4h-4zM746 157h4v4h-4zM686 161h12v4h-12zM750 161h4v4h-4zM686 165h12v4h-12zM678 169h8v4h-8zM690 169h4v4h-4zM698 169h8v4h-8zM750 169h4v4h-4zM758 169h4v4h-4zM686 173h4v4h-4zM750 173h4v4h-4zM758 173h4v4h-4z"/><path fill="#132337" d="M750 81h4v4h-4zM750 85h8v4h-8zM722 89h4v4h-4zM754 89h8v4h-8zM758 93h12v4h-12zM766 97h8v4h-8zM690 145h4v4h-4zM686 149h4v4h-4zM706 149h12v4h-12zM686 153h4v4h-4zM710 153h4v4h-4zM730 153h4v4h-4zM738 153h4v4h-4zM746 153h4v4h-4zM686 157h4v4h-4zM694 157h4v4h-4zM714 157h4v4h-4zM738 157h4v4h-4zM750 157h4v4h-4zM698 161h4v4h-4zM706 161h4v4h-4zM746 161h4v4h-4zM758 161h4v4h-4zM698 165h12v4h-12zM734 165h4v4h-4zM754 165h12v4h-12zM710 169h4v4h-4zM722 169h4v4h-4zM734 169h4v4h-4zM762 169h4v4h-4zM682 173h4v4h-4zM690 173h4v4h-4zM710 173h8v4h-8zM722 173h8v4h-8zM734 173h4v4h-4zM762 173h4v4h-4z"/><path fill="#192639" d="M754 81h16v4h-16zM758 85h16v4h-16zM762 89h12v4h-12zM770 93h4v4h-4zM694 145h12v4h-12zM694 149h12v4h-12zM738 149h12v4h-12zM694 153h16v4h-16zM714 153h8v4h-8zM734 153h4v4h-4zM742 153h4v4h-4zM750 153h8v4h-8zM698 157h16v4h-16zM718 157h20v4h-20zM742 157h4v4h-4zM754 157h8v4h-8zM702 161h4v4h-4zM710 161h36v4h-36zM754 161h4v4h-4zM710 165h24v4h-24zM738 165h12v4h-12zM706 169h4v4h-4zM714 169h8v4h-8zM726 169h8v4h-8zM738 169h12v4h-12zM706 173h4v4h-4zM718 173h4v4h-4zM730 173h4v4h-4zM738 173h12v4h-12z"/><path fill="#433D2C" d="M770 81h4v4h-4zM726 89h12v4h-12zM726 93h4v4h-4zM730 97h4v4h-4zM750 97h4v4h-4zM734 101h8v4h-8zM694 105h4v4h-4zM734 105h8v4h-8zM698 109h16v4h-16zM738 109h4v4h-4zM762 109h4v4h-4zM686 113h8v4h-8zM714 113h4v4h-4zM722 113h4v4h-4zM746 113h8v4h-8zM762 113h12v4h-12zM678 117h8v4h-8zM678 121h4v4h-4zM690 121h8v4h-8zM702 121h4v4h-4zM714 121h4v4h-4zM686 125h8v4h-8zM722 125h4v4h-4zM678 129h4v4h-4zM702 129h4v4h-4zM742 129h4v4h-4zM718 133h4v4h-4zM718 137h4v4h-4zM726 137h4v4h-4zM714 141h4v4h-4zM722 141h8v4h-8zM722 149h4v4h-4z"/><path fill="#28282B" d="M738 89h4v4h-4zM722 93h4v4h-4zM734 97h4v4h-4zM730 101h4v4h-4zM722 105h8v4h-8zM746 105h4v4h-4zM718 109h4v4h-4zM734 109h4v4h-4zM746 109h4v4h-4zM770 153h4v4h-4zM762 161h4v4h-4z"/><path fill="#10161F" d="M742 89h4v4h-4zM718 93h4v4h-4zM750 93h4v4h-4zM762 105h4v4h-4zM698 141h4v4h-4zM686 145h4v4h-4zM738 145h4v4h-4zM718 149h4v4h-4zM770 149h4v4h-4zM758 153h4v4h-4zM766 157h4v4h-4zM750 165h4v4h-4zM686 169h4v4h-4zM754 169h4v4h-4z"/><path fill="#080E14" d="M746 89h4v4h-4zM686 97h4v4h-4zM714 97h8v4h-8zM738 97h4v4h-4zM678 101h4v4h-4zM686 101h4v4h-4zM714 101h4v4h-4zM742 101h4v4h-4zM718 105h4v4h-4zM742 105h4v4h-4zM742 109h4v4h-4zM698 113h8v4h-8zM710 117h4v4h-4zM758 117h8v4h-8zM682 121h4v4h-4zM710 121h4v4h-4zM746 125h8v4h-8zM770 125h4v4h-4zM694 129h8v4h-8zM746 133h4v4h-4zM754 133h4v4h-4zM762 133h4v4h-4zM750 137h4v4h-4zM694 141h4v4h-4zM702 141h4v4h-4zM678 149h8v4h-8zM754 149h4v4h-4zM678 153h4v4h-4zM766 153h4v4h-4zM678 157h4v4h-4zM678 161h4v4h-4zM678 165h4v4h-4zM702 173h4v4h-4z"/><path fill="#625533" d="M730 93h20v4h-20zM746 97h4v4h-4zM750 105h4v4h-4zM750 109h12v4h-12zM718 113h4v4h-4zM726 113h4v4h-4zM734 113h12v4h-12zM686 117h8v4h-8zM714 117h4v4h-4zM746 117h4v4h-4zM726 121h4v4h-4zM746 121h4v4h-4zM718 125h4v4h-4zM726 125h4v4h-4zM734 125h4v4h-4zM682 129h4v4h-4zM718 129h4v4h-4zM722 133h4v4h-4zM738 133h4v4h-4zM730 137h4v4h-4zM718 141h4v4h-4zM718 145h4v4h-4zM726 149h12v4h-12zM766 165h8v4h-8zM766 169h4v4h-4zM766 173h4v4h-4z"/><path fill="#1A1816" d="M726 97h4v4h-4zM742 97h4v4h-4zM718 101h12v4h-12zM746 101h4v4h-4zM682 105h4v4h-4zM730 105h4v4h-4zM758 105h4v4h-4zM678 109h20v4h-20zM714 109h4v4h-4zM722 109h12v4h-12zM770 109h4v4h-4zM682 113h4v4h-4zM694 113h4v4h-4zM706 113h8v4h-8zM698 117h4v4h-4zM750 117h8v4h-8zM766 117h4v4h-4zM686 121h4v4h-4zM698 121h4v4h-4zM706 121h4v4h-4zM754 121h20v4h-20zM682 125h4v4h-4zM694 125h4v4h-4zM702 125h4v4h-4zM754 125h8v4h-8zM706 129h4v4h-4zM714 129h4v4h-4zM758 129h8v4h-8zM770 129h4v4h-4zM678 133h4v4h-4zM686 133h4v4h-4zM702 133h4v4h-4zM714 133h4v4h-4zM758 133h4v4h-4zM766 133h8v4h-8zM714 137h4v4h-4zM722 137h4v4h-4zM738 137h4v4h-4zM714 145h4v4h-4zM762 153h4v4h-4zM770 157h4v4h-4z"/><path fill="#273226" d="M750 101h4v4h-4zM678 105h4v4h-4zM686 105h8v4h-8zM698 105h16v4h-16zM754 105h4v4h-4zM766 109h4v4h-4zM754 113h8v4h-8zM694 117h4v4h-4zM770 117h4v4h-4zM678 125h4v4h-4zM698 125h4v4h-4zM714 125h4v4h-4zM762 125h8v4h-8zM686 129h8v4h-8zM766 129h4v4h-4zM682 133h4v4h-4zM750 149h4v4h-4zM762 157h4v4h-4zM766 161h8v4h-8z"/><path fill="#CF9D6E" d="M730 113h4v4h-4zM718 117h28v4h-28zM718 121h8v4h-8zM730 121h16v4h-16zM730 125h4v4h-4zM738 125h8v4h-8zM722 129h20v4h-20zM726 133h12v4h-12zM734 137h4v4h-4zM730 141h8v4h-8zM722 145h16v4h-16zM770 169h4v4h-4zM770 173h4v4h-4z"/></g>
+    <!-- Calm Boarding Status LED on Passport Badge -->
+    <circle class="led-tb-dark" cx="772" cy="83" r="3" fill="#34D399"/>
+
+    <!-- Stub Mini Route & Sequence -->
+    <text x="628" y="206" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.2" font-weight="800" fill="#F4F1EA">DEV → OSS</text>
+    <text x="824" y="206" text-anchor="end" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" font-weight="700" fill="#F59E0B">SEQ 007</text>
+    <line x1="628" y1="214.5" x2="824" y2="214.5" stroke="#262A33" stroke-width="1" stroke-dasharray="3 2"/>
+
+    <!-- Sharp Vector Barcode Strip -->
+    <rect x="624" y="220" width="204" height="46" rx="3" fill="#181B21" stroke="#262A33" stroke-width="0.9"/>
+    <path fill="#F4F1EA" shape-rendering="crispEdges" d="M629 224h2v38h-2zM634 224h2v38h-2zM638 224h3v38h-3zM643 224h2v38h-2zM647 224h3v38h-3zM652 224h2v38h-2zM656 224h2v38h-2zM660 224h3v38h-3zM666 224h2v38h-2zM671 224h1v38h-1zM675 224h2v38h-2zM680 224h1v38h-1zM684 224h1v38h-1zM686 224h1v38h-1zM689 224h2v38h-2zM692 224h1v38h-1zM694 224h2v38h-2zM699 224h2v38h-2zM703 224h3v38h-3zM708 224h2v38h-2zM712 224h3v38h-3zM717 224h2v38h-2zM721 224h2v38h-2zM725 224h3v38h-3zM731 224h2v38h-2zM736 224h1v38h-1zM740 224h2v38h-2zM745 224h1v38h-1zM749 224h1v38h-1zM751 224h1v38h-1zM754 224h2v38h-2zM757 224h1v38h-1zM759 224h2v38h-2zM764 224h2v38h-2zM768 224h3v38h-3zM773 224h2v38h-2zM777 224h3v38h-3zM782 224h2v38h-2zM786 224h2v38h-2zM790 224h3v38h-3zM796 224h2v38h-2zM801 224h1v38h-1zM805 224h2v38h-2zM810 224h1v38h-1zM814 224h1v38h-1zM816 224h1v38h-1zM819 224h2v38h-2zM822 224h1v38h-1z"/>
+    <text x="726" y="281" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="8.5" font-weight="700" letter-spacing="1.2" fill="#827F78">JN07 · 2026 · JAYNAGDA06</text>
+
+    <!-- Vertical Dashed Perforation Line -->
+    <line x1="608" y1="15" x2="608" y2="285" stroke="#262A33" stroke-width="1.6" stroke-dasharray="4 4"/>
+  </g>
+
+  <!-- Crisp Outer Notched Ticket Border -->
+  <path d="M 9 1 H 597 A 11 11 0 0 0 619 1 H 837 A 8 8 0 0 1 845 9 V 291 A 8 8 0 0 1 837 299 H 619 A 11 11 0 0 0 597 299 H 9 A 8 8 0 0 1 1 291 V 9 A 8 8 0 0 1 9 1 Z" fill="none" stroke="#363B46" stroke-width="1.5"/>
+</svg>

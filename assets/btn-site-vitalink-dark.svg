@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="167" height="30" viewBox="0 0 167 30" role="img" aria-label="[L2] Vitalink Live">
+  <path d="M 6 1 H 161 A 5 5 0 0 1 166 6 V 11 A 4 4 0 0 0 166 19 V 24 A 5 5 0 0 1 161 29 H 6 A 5 5 0 0 1 1 24 V 6 A 5 5 0 0 1 6 1 Z" fill="#181B21" stroke="#363B46" stroke-width="1.3"/>
+  <rect x="6" y="5" width="28" height="20" rx="10" fill="#60A5FA"/>
+  <text x="20" y="18.5" text-anchor="middle" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="9.5" font-weight="800" fill="#111317">L2</text>
+  <line x1="40" y1="6" x2="40" y2="24" stroke="#262A33" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="2 2"/>
+  <text x="48" y="19" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10.5" font-weight="700" fill="#F4F1EA">Vitalink Live</text>
+  <text x="156" y="19" text-anchor="end" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace" font-size="10" font-weight="700" fill="#F4F1EA" fill-opacity="0.72">↗</text>
+</svg>
