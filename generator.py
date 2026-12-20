@@ -2,10 +2,10 @@
 """Generate the Light & Dark Transit & Boarding Pass SVG suite + README for @jaynagda06.
 
 All profile data below is real data read from the public GitHub API for
-github.com/jaynagda06 (user id 232826658). The 24x24 passport portrait was
+github.com/jaynagda06 (user id 232826658). The 48x48 passport portrait is
 produced from the real avatar URL (``?s=96``) with ``tools/pixelize_avatar.py``
-(Pillow: center crop -> portrait zoom -> LANCZOS downsample to 24x24 ->
-tone adjust -> median-cut quantize to 14 colours, no dither).
+(Pillow: center crop -> portrait zoom -> LANCZOS downsample to 48x48 ->
+tone adjust -> median-cut quantize to 32 colours, no dither).
 
 Run:  python generator.py
 """
@@ -221,56 +221,99 @@ PALETTES = {
 }
 
 # ---------------------------------------------------------------------------
-# 24x24 Passport-Style Pixel Portrait — quantized from the real @jaynagda06 avatar
+# 48x48 Passport-Style Pixel Portrait — quantized from the real @jaynagda06 avatar
 # Source: https://avatars.githubusercontent.com/u/232826658?v=4&s=96
-# Produced by tools/pixelize_avatar.py (14-colour median-cut, zoom 1.18, no dither)
+# Produced by tools/pixelize_avatar.py (32-colour median-cut, zoom 1.18, no dither)
+# Rendered at 2px/cell = 96x96 inside the hero passport frame (678..774, 81..177)
 # ---------------------------------------------------------------------------
 AVATAR_PALETTE = {
-    "0": "#192639",
-    "1": "#1A1816",
-    "2": "#00040D",
-    "3": "#01080F",
-    "4": "#132337",
-    "5": "#433D2C",
-    "6": "#0B1829",
-    "7": "#080E14",
-    "8": "#625533",
-    "9": "#CF9D6E",
-    "A": "#020E15",
-    "B": "#273226",
-    "C": "#10161F",
-    "D": "#28282B",
+    "0": "#112041",
+    "1": "#010818",
+    "2": "#091828",
+    "3": "#1E3050",
+    "4": "#1D1009",
+    "5": "#010807",
+    "6": "#1A2848",
+    "7": "#070607",
+    "8": "#535A36",
+    "9": "#111E2A",
+    "A": "#000514",
+    "B": "#181B1B",
+    "C": "#202933",
+    "D": "#383D27",
+    "E": "#000505",
+    "F": "#B38D60",
+    "G": "#F0C190",
+    "H": "#8E6546",
+    "I": "#283420",
+    "J": "#010A0E",
+    "K": "#33281E",
+    "L": "#0D1115",
+    "M": "#070D11",
+    "N": "#081219",
+    "O": "#59412C",
+    "P": "#010213",
+    "Q": "#152847",
+    "R": "#000106",
+    "S": "#0E1A26",
+    "T": "#1B2421",
+    "U": "#020D12",
+    "V": "#132225",
 }
 
-PASSPORT_AVATAR_24 = [
-    "2233333AAAAAA66666400005",
-    "2233333AAAA3AAAA66440000",
-    "222333AAAAA4555DC7644000",
-    "22223333AACD588888C64440",
-    "227333AA377215D7185A6644",
-    "7272222227111D5571B36666",
-    "B1BB5BBBB27DD1557D8B1C66",
-    "1111155551D111D57D8885B1",
-    "3155177115858988855BB555",
-    "5588B133789999999811771B",
-    "571551517599899998311111",
-    "B1551B132B85898997711BB7",
-    "58BB775121899999523311B1",
-    "1B1232133158999827371711",
-    "222222232151589123732233",
-    "22337C732585599222332323",
-    "23C40006A189999CA2222332",
-    "7746000444C5888000B7222C",
-    "76460000400664040400C17D",
-    "764640000400000406400BC1",
-    "7A6664040000000004604DBB",
-    "7A6664440000004000C44488",
-    "66C6A66040040040006C6489",
-    "A464AA7044044040006A6489",
+PASSPORT_AVATAR_48 = [
+    "RRPPPAAAAAAAAA11111111NN1122222229999CCCCCC33333",
+    "PPPAAAAAAAAAA11111111111N1NN2222299999CCCCCC3333",
+    "PPPAAAAAAAAAA1111111111NNNNN2222S9S999CCCCC66333",
+    "PPPAAAAAAAAAA1111111111111111NNSSSSS999CCCCCC666",
+    "PPPAAAAAAAAAA11111111111SCCC9S1NSSSS9999CCCCC6CC",
+    "PPP1APPA11AA111JU111ALCD88H88H8K77SS99999CCCCCCC",
+    "PPPPPAPPAAAA111JUU1AJBTK88888HHFHOCLSN99990CCCCC",
+    "PPPPPAAAAAAAJUUU111NLLLKKLT888DB8HHHLBS9999990CC",
+    "PPPPPPP1RAAAA111111NLLM77B8DBKK7748G8LS229990000",
+    "RRPPNCPP11AA111UJA1NL777BC88CBL4B44H8BN222999999",
+    "RE5RMBPP11A1P1AJJJMMLBB7LLC88DDKBT4K8BN222229229",
+    "TBEE7MRRJRE5R5REEEM7BB74BBCCD88DB74KOBMN22222222",
+    "IIB4IIB4BIB74I45BBE7LKKKKTMTD88TLRLD8I555NS22222",
+    "4IIIIIDDD88DD8DI8DE774KDDKKDKDDKBMD8H88DILLNNNNS",
+    "B444IDIIIIDDIIID8I7RRR7B44KBKDD8KMC8888888DDIBLN",
+    "44474II444IDDIIDDD78DDDT444444K8474D8DOO88888DDI",
+    "447747447444444I4K48HOKKOOHFOOH8K44D8DIIID8888DI",
+    "754I4FFOKEEEE5M77KOKHOOOOOGGHOHHFFOD8IIIIIDDDDDI",
+    "7IFI8FH88KKEE5E77KOOHFFFFHGGFHHFFHOO4ITBBBBBBTID",
+    "DF8RIKFODKD444M574KHFGGGFFGGGGGGGFFK75LLLMMLLBTI",
+    "487744HKK444I44LE4KOHFGFFFGGGGGGGGF475MMMLLBBBIB",
+    "84E7D7OD8844D84BM4OOHHFHOOFFFFGGGGH74MBBBTIBTBBB",
+    "84748488BBBD4D75574OHHOOOHFFGFHGGG47MLBBLBIIDTLM",
+    "8544HBTDEEL87R7E577OHFO4HGGFHHHGFH7NUUNLLLBII4LM",
+    "8IH5IE8HR44T4D77E5EKHHFOHGGGFFFGH7MJJ5MMMLL4ITLM",
+    "R8GEHBBK747RKF7775RKOOFFFFGGGGGFDMLM5MM5BITBIIBM",
+    "4D858BE77E777BEE5UEKOKHFGGGGGGFO7LL5E555BTBLLBBL",
+    "77R7EEMM77777755JJEKKKKHFGGGGFO77MJJMLLLMM555MLL",
+    "7M77475EE5EE5E5J574KK444OHHFHHKR5E5JMLMJJ555MMJJ",
+    "ERRR755EEE5EEE55774OOK444444HF4RJJ55JJ5E555JJJJU",
+    "RPPEEEEEEE5555MMR4KOOOKK44OFGFRJJ5555JJJJJJJ555J",
+    "ERREMM5MNS99SNU5E7KOHOOKOHGGGHRJUE555JJJ55J55555",
+    "EERJBC960666002N1R4OHHHHFGGGGHBJ5EE555J5EEJ55555",
+    "E5JUV9200006600921J7KHGGGGGGGHDC2UEE5E555JJJ5MJJ",
+    "75JN9022666Q6Q00020217OHFGGGFD6Q339M5I5EJJ5JJ5JR",
+    "B7M92002633366090QQ669R744KTC360033888LJE5EE7758",
+    "BLN920020336Q660900Q66CV900Q33006929CC3CS5B44478",
+    "BMA902092333Q63Q00030Q6Q33333Q00629226063VDB74TE",
+    "LNN20020263336366026Q330Q3Q3Q0Q03Q2203003CITBLTB",
+    "LA222029203Q3QQ663006330Q30360603Q0193063CCCCTDT",
+    "B51912022232360Q63606Q3Q06C600303361236632CDB4I4",
+    "NUR921099262Q30066300033036600303330NCQ6006TDDDD",
+    "MNR2C122920023Q003660066Q33Q0Q303366NNC00604HHHH",
+    "N21AVN12N2961660033606066Q3Q0Q30633321S9622CHFFF",
+    "U02PN912NNSC2036003600006Q630030Q33391N992008FFF",
+    "R002AC2121N921330263Q0Q20603023QQ33301N91206DFFF",
+    "R262P2Q121JNSAC3002360602Q6Q0236Q3360N1N1966IFFF",
+    "R160110922JNSMN300206006223Q0263633602112966CHFF",
 ]
 
-assert len(PASSPORT_AVATAR_24) == 24 and all(len(r) == 24 for r in PASSPORT_AVATAR_24)
-assert set("".join(PASSPORT_AVATAR_24)) <= set(AVATAR_PALETTE)
+assert len(PASSPORT_AVATAR_48) == 48 and all(len(r) == 48 for r in PASSPORT_AVATAR_48)
+assert set("".join(PASSPORT_AVATAR_48)) <= set(AVATAR_PALETTE)
 
 
 def fmt(n: float) -> str:
@@ -285,7 +328,7 @@ def grid_to_paths(
     oy: float,
     cell: float,
 ) -> str:
-    """Convert a 24x24 character pixel grid into color-grouped crisp SVG <path> runs."""
+    """Convert a square character pixel grid into color-grouped crisp SVG <path> runs."""
     by_color: dict[str, list[str]] = {}
     for r, row in enumerate(grid):
         c = 0
@@ -422,8 +465,10 @@ def build_hero(mode: str, p: dict[str, str]) -> str:
         box_fill = p["patternBg"]
         flap_line = "yes"
 
-    # 24x24 pixel portrait rendered at 4px/cell = 96x96 inside right passport box (678..774, 81..177)
-    avatar_svg = grid_to_paths(PASSPORT_AVATAR_24, AVATAR_PALETTE, 678, 81, 4)
+    # 48x48 pixel portrait rendered at 2px/cell = 96x96 inside right passport box (678..774, 81..177)
+    avatar_grid = len(PASSPORT_AVATAR_48)
+    avatar_cell = 96 / avatar_grid
+    avatar_svg = grid_to_paths(PASSPORT_AVATAR_48, AVATAR_PALETTE, 678, 81, avatar_cell)
 
     # Deterministic Code-128 style vector barcode derived from the real handle
     bc_pattern = make_barcode_pattern(f"{pr['login']}|transit-boarding|barcode|194", 194)
@@ -538,7 +583,7 @@ def build_hero(mode: str, p: dict[str, str]) -> str:
     {"".join(boxes_svg)}
 
     <!-- Right Detachable Tear-Off Stub Content (x=608..845) -->
-    <text x="726" y="63" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" letter-spacing="1" fill="{p["muted"]}">PASSPORT ID · 24×24</text>
+    <text x="726" y="63" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" letter-spacing="1" fill="{p["muted"]}">PASSPORT ID · {avatar_grid}×{avatar_grid}</text>
 
     <!-- Framed Passport Pixel Portrait Box -->
     <rect x="668" y="71" width="116" height="116" rx="4" fill="{p["surface"]}" stroke="{p["border"]}" stroke-width="1.4"/>

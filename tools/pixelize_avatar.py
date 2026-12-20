@@ -1,6 +1,10 @@
 ﻿#!/usr/bin/env python3
 """Download a real GitHub avatar (?s=96), downsample + color-quantize it into a
-24x24 pixel-passport grid, and optionally write a JSON file + enlarged preview.
+crisp pixel-passport grid, and optionally write a JSON file + enlarged preview.
+
+Default output is a 48x48 grid (32 colours) rendered at 2px/cell = 96x96 inside
+the hero's passport frame: sharp enough to clearly recognise the real portrait
+while staying a vector pixel-passport with shape-rendering="crispEdges".
 
 Usage:
   python pixelize_avatar.py --url "https://avatars.githubusercontent.com/u/232826658?v=4&s=96" --out avatar-pixel.json
@@ -30,20 +34,22 @@ def fetch_avatar(url: str, cache: Path | None = None) -> Image.Image:
     return Image.open(io.BytesIO(data)).convert("RGB")
 
 
-def pixelize(img: Image.Image, ncolors: int = 14, zoom: float = 1.18,
+def pixelize(img: Image.Image, grid: int = 48, ncolors: int = 32, zoom: float = 1.18,
              brightness: float = 1.20, contrast: float = 1.05,
              saturation: float = 1.10) -> tuple[list[str], dict[str, str]]:
+    if ncolors > len(SYMBOLS):
+        raise ValueError(f"ncolors must be <= {len(SYMBOLS)}")
     # 1) square center crop
     w, h = img.size
     side = min(w, h)
     img = img.crop(((w - side) // 2, (h - side) // 2, (w + side) // 2, (h + side) // 2))
-    # 2) gentle portrait zoom so the face fills the 24x24 passport frame
+    # 2) gentle portrait zoom so the face fills the passport frame
     if zoom > 1.0:
         nw, nh = int(side / zoom), int(side / zoom)
         left, top = (side - nw) // 2, (side - nh) // 2
         img = img.crop((left, top, left + nw, top + nh))
-    # 3) downsample to 24x24, then tone + quantize (no dither => crisp flat pixels)
-    im = img.resize((24, 24), Image.Resampling.LANCZOS)
+    # 3) downsample to grid x grid, then tone + quantize (no dither => crisp flat pixels)
+    im = img.resize((grid, grid), Image.Resampling.LANCZOS)
     im = ImageEnhance.Color(im).enhance(saturation)
     im = ImageEnhance.Brightness(im).enhance(brightness)
     im = ImageEnhance.Contrast(im).enhance(contrast)
@@ -52,18 +58,19 @@ def pixelize(img: Image.Image, ncolors: int = 14, zoom: float = 1.18,
     px = q.load()
     # 4) collect palette ordered by frequency (most common first), flat hex
     counts: dict[tuple[int, int, int], int] = {}
-    for y in range(24):
-        for x in range(24):
+    for y in range(grid):
+        for x in range(grid):
             counts[px[x, y]] = counts.get(px[x, y], 0) + 1
     ordered = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
     palette = {SYMBOLS[i]: "#%02X%02X%02X" % rgb for i, (rgb, _) in enumerate(ordered)}
-    rev = {rgb: sym for sym, rgb in ((SYMBOLS[i], rgb) for i, (rgb, _) in enumerate(ordered))}
-    grid = ["".join(rev[px[x, y]] for x in range(24)) for y in range(24)]
-    return grid, palette
+    rev = {rgb: SYMBOLS[i] for i, (rgb, _) in enumerate(ordered)}
+    rows = ["".join(rev[px[x, y]] for x in range(grid)) for y in range(grid)]
+    return rows, palette
 
 
 def grid_to_image(grid: list[str], palette: dict[str, str]) -> Image.Image:
-    im = Image.new("RGB", (24, 24))
+    n = len(grid)
+    im = Image.new("RGB", (n, n))
     px = im.load()
     for y, row in enumerate(grid):
         for x, sym in enumerate(row):
@@ -77,19 +84,22 @@ def main() -> None:
     ap.add_argument("--url", default="https://avatars.githubusercontent.com/u/232826658?v=4&s=96")
     ap.add_argument("--cache", default="", help="optional local jpg cache path")
     ap.add_argument("--out", default="", help="write grid+palette JSON here")
-    ap.add_argument("--preview", default="", help="write 16x enlarged preview PNG here")
+    ap.add_argument("--preview", default="", help="write enlarged preview PNG here")
+    ap.add_argument("--grid", type=int, default=48, help="pixel grid size (default 48 => 96px at 2px/cell)")
+    ap.add_argument("--colors", type=int, default=32, help="palette size (default 32)")
     args = ap.parse_args()
 
     img = fetch_avatar(args.url, Path(args.cache) if args.cache else None)
-    grid, palette = pixelize(img)
-    assert len(grid) == 24 and all(len(r) == 24 for r in grid)
+    rows, palette = pixelize(img, grid=args.grid, ncolors=args.colors)
+    assert len(rows) == args.grid and all(len(r) == args.grid for r in rows)
     if args.out:
-        Path(args.out).write_text(json.dumps({"grid": grid, "palette": palette}, indent=2), encoding="utf-8")
+        Path(args.out).write_text(json.dumps({"grid_size": args.grid, "colors": args.colors,
+                                              "rows": rows, "palette": palette}, indent=2), encoding="utf-8")
     if args.preview:
-        grid_to_image(grid, palette).resize((384, 384), Image.Resampling.NEAREST).save(args.preview)
+        grid_to_image(rows, palette).resize((384, 384), Image.Resampling.NEAREST).save(args.preview)
     print("palette:", json.dumps(palette))
-    print("PASSPORT_AVATAR_24 = [")
-    for row in grid:
+    print(f"PASSPORT_AVATAR_{args.grid} = [")
+    for row in rows:
         print(f'    "{row}",')
     print("]")
 
